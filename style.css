@@ -1,0 +1,164 @@
+/* ====================================================================
+   assets/css/style.css  —  TEMA E FAQES (mbi Bootstrap 5)
+   Bootstrap e ngarkojmë nga CDN; ky skedar vetëm i jep faqes pamjen e vet:
+   temë e errët kinematografike me portokalli (si te wireframe-t).
+   ==================================================================== */
+
+:root, [data-bs-theme="dark"] {
+    --bs-body-bg: #0e1014;
+    --bs-body-color: #e9eaee;
+    --bs-secondary-color: #9aa0ad;
+    --bs-border-color: #272b35;
+    --bs-primary: #f58a07;
+    --bs-primary-rgb: 245, 138, 7;
+    --bs-link-color: #f9a63a;
+    --bs-link-hover-color: #ffc27a;
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --surface: #171a21;          /* sfondi i kartave dhe paneleve */
+    --surface-2: #1e222b;
+    --orange: #f58a07;
+}
+body { font-family: var(--bs-body-font-family); }
+h1, h2, h3, .display-title { font-family: 'Barlow Condensed', 'Inter', sans-serif; font-weight: 600; letter-spacing: .01em; }
+.muted { color: var(--bs-secondary-color); font-size: .9rem; margin: 0; }
+
+/* Butonat kryesorë portokalli (Bootstrap përdor variabla --bs-btn-*) */
+.btn-primary {
+    --bs-btn-color: #1a1006; --bs-btn-bg: #f58a07; --bs-btn-border-color: #f58a07;
+    --bs-btn-hover-color: #1a1006; --bs-btn-hover-bg: #ffa233; --bs-btn-hover-border-color: #ffa233;
+    --bs-btn-active-color: #1a1006; --bs-btn-active-bg: #d67300; --bs-btn-active-border-color: #d67300;
+    --bs-btn-disabled-bg: #f58a07; --bs-btn-disabled-border-color: #f58a07; --bs-btn-disabled-color: #1a1006;
+    font-weight: 600;
+}
+.btn-outline-primary {
+    --bs-btn-color: #f9a63a; --bs-btn-border-color: #5a4122;
+    --bs-btn-hover-color: #1a1006; --bs-btn-hover-bg: #f58a07; --bs-btn-hover-border-color: #f58a07;
+    --bs-btn-active-color: #1a1006; --bs-btn-active-bg: #f58a07; --bs-btn-active-border-color: #f58a07;
+}
+.btn-check:checked + .btn-outline-primary { color: #1a1006; background: #f58a07; border-color: #f58a07; }
+.page-link { background: var(--surface); border-color: var(--bs-border-color); color: var(--bs-body-color); }
+.page-link:hover { background: var(--surface-2); color: #fff; }
+.page-item.active .page-link { background: #f58a07; border-color: #f58a07; color: #1a1006; font-weight: 600; }
+.page-item.disabled .page-link { background: var(--surface); color: #5d6370; }
+.form-control, .form-select { background-color: var(--surface); border-color: #323847; }
+.form-control:focus, .form-select:focus { background-color: var(--surface-2); border-color: var(--orange); box-shadow: 0 0 0 .2rem rgba(245,138,7,.2); }
+.form-check-input:checked { background-color: var(--orange); border-color: var(--orange); }
+
+/* ---------- MENUJA E SIPËRME ---------- */
+.site-nav { background: rgba(14,16,20,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bs-border-color); }
+.site-nav .navbar-brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.45rem; letter-spacing: .02em; }
+.site-nav .navbar-brand i { color: var(--orange); }
+.site-nav .nav-link { color: #c3c7d1; }
+.site-nav .nav-link:hover, .site-nav .nav-link.active { color: #fff; }
+.site-nav .nav-link.active { box-shadow: inset 0 -2px 0 var(--orange); }
+
+/* ---------- HERO (karuseli me 5 filmat e fundit) ---------- */
+.hero-carousel { border-bottom: 1px solid var(--bs-border-color); }
+.hero-slide { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(14,16,20,.97) 0%, rgba(14,16,20,.82) 38%, rgba(14,16,20,.25) 75%, rgba(14,16,20,.55) 100%),
+                linear-gradient(0deg, #0e1014 0%, rgba(14,16,20,0) 30%); }
+.hero-content { position: relative; z-index: 2; padding-top: 3rem; padding-bottom: 5rem; }
+.hero-title { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1; margin-bottom: .75rem; }
+.hero-desc { max-width: 560px; color: #cfd2da; font-size: 1.05rem; }
+.hero-poster { width: 240px; aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; border: 1px solid #3a4050; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+.hero-badge { background: rgba(245,138,7,.16); color: #ffb55a; border: 1px solid rgba(245,138,7,.45); font-weight: 600; }
+.hero-carousel .carousel-indicators { margin-bottom: 1.2rem; }
+.hero-carousel .carousel-indicators [data-bs-target] { width: 34px; height: 4px; border: 0; border-radius: 2px; background: #fff; opacity: .35; }
+.hero-carousel .carousel-indicators .active { background: var(--orange); opacity: 1; }
+.hero-carousel .carousel-control-prev, .hero-carousel .carousel-control-next { width: 6%; }
+
+/* ---------- KUTIA E KËRKIMIT ---------- */
+.search-panel { background: var(--surface); border: 1px solid var(--bs-border-color); border-radius: 14px; padding: 1.1rem; margin-top: -2.6rem; position: relative; z-index: 5; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+.search-panel.flat { margin-top: 0; }
+
+/* ---------- TITUJT E SEKSIONEVE ---------- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 2.4rem 0 1rem; }
+.section-head h2 { font-size: 1.9rem; margin: 0; padding-left: .8rem; border-left: 4px solid var(--orange); }
+
+/* ---------- KARTAT E FILMAVE ---------- */
+.movie-card { display: block; text-decoration: none; color: inherit; }
+.movie-card-img { position: relative; aspect-ratio: 2/3; border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--bs-border-color); }
+.movie-card-img .poster { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.movie-card:hover .poster { transform: scale(1.05); }
+.movie-card:hover .movie-card-img { border-color: var(--orange); }
+.movie-card-body { padding: .55rem .15rem 0; }
+.movie-card-body h3 { font-family: 'Inter', sans-serif; font-size: .98rem; font-weight: 600; margin: 0; line-height: 1.25;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.movie-card-body p { color: var(--bs-secondary-color); font-size: .8rem; margin: .15rem 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.year-badge { position: absolute; top: 8px; left: 8px; background: rgba(14,16,20,.82); color: #fff; font-weight: 500; }
+.poster { display: block; }
+.poster-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: rgba(255,255,255,.35); font-size: 2.6rem; }
+
+/* ---------- FAQJA E FILMIT ---------- */
+.player { background: #000; border: 1px solid var(--bs-border-color); border-radius: 12px; overflow: hidden; }
+.player iframe, .player video { width: 100%; height: 100%; border: 0; }
+.stars { color: var(--orange); font-size: 1.3rem; letter-spacing: 2px; }
+.detail-card { background: var(--surface); border: 1px solid var(--bs-border-color); border-radius: 12px; padding: 1.3rem; }
+
+/* ---------- REKOMANDIMET ---------- */
+.rec-card { background: var(--surface); border: 1px solid var(--bs-border-color); border-radius: 12px; overflow: hidden; height: 100%; }
+.rec-head { padding: .6rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--bs-border-color); font-weight: 600; }
+.rec-card .poster { width: 110px; height: 160px; object-fit: cover; border-radius: 8px; }
+.rec-card .poster-placeholder { width: 110px; height: 160px; border-radius: 8px; flex-shrink: 0; }
+.progress { background: #2a2f3a; height: 8px; }
+.progress-bar { background: var(--orange); }
+
+/* ---------- KËRKIMI ME IA ---------- */
+.ai-hero { background: radial-gradient(circle at 20% 0%, rgba(245,138,7,.22), transparent 55%), var(--surface); border: 1px solid var(--bs-border-color); border-radius: 16px; padding: 2.5rem 1.5rem; text-align: center; }
+.suggestions a { display: inline-block; border: 1px solid #3a4050; border-radius: 999px; padding: .15rem .85rem; margin: .2rem; font-size: .88rem; color: #cfd2da; text-decoration: none; }
+.suggestions a:hover { border-color: var(--orange); color: #fff; }
+.ext-card { background: var(--surface); border: 1px solid var(--bs-border-color); border-radius: 12px; height: 100%; }
+
+/* ---------- FORMA TË HYRJES / REGJISTRIMIT ---------- */
+.auth-card { background: var(--surface); border: 1px solid var(--bs-border-color); border-radius: 16px; padding: 2rem; }
+
+/* ---------- FUNDI ---------- */
+.footer { border-top: 1px solid var(--bs-border-color); background: #0a0c10; color: var(--bs-secondary-color); font-size: .9rem; }
+
+/* ====================================================================
+   PANELI I ADMINIT
+   ==================================================================== */
+.admin-wrap { display: flex; min-height: calc(100vh - 56px); }
+.sidebar { width: 230px; flex-shrink: 0; background: #0a0c10; border-right: 1px solid var(--bs-border-color); padding: .8rem 0; }
+.sidebar a { display: block; padding: .75rem 1.2rem; color: #b8bcc7; text-decoration: none; border-left: 3px solid transparent; }
+.sidebar a:hover { background: var(--surface); color: #fff; }
+.sidebar a.active { background: rgba(245,138,7,.12); border-left-color: var(--orange); color: #fff; font-weight: 600; }
+.admin-content { flex: 1; padding: 1.6rem; min-width: 0; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; align-items: center; }
+.toolbar input, .toolbar select { width: auto; flex: 1; min-width: 150px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--bs-border-color); border-radius: 12px; background: var(--surface); }
+.table-wrap table { margin: 0; }
+.table-wrap th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+td .poster { width: 52px; height: 72px; object-fit: cover; border-radius: 6px; }
+td .poster-placeholder { font-size: 1.2rem; }
+.actions { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
+.actions form { margin: 0; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.dot-on { background: #3ac26b; } .dot-off { background: #777; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+.stat { background: var(--surface); border: 1px solid var(--bs-border-color); border-radius: 12px; padding: 1.1rem; color: var(--bs-secondary-color); }
+.stat strong { display: block; font-size: 2.2rem; line-height: 1.1; color: var(--orange); font-family: 'Barlow Condensed', sans-serif; }
+
+.settings-box { max-width: 760px; }
+.settings-box hr { margin: 1.8rem 0; border-color: var(--bs-border-color); opacity: 1; }
+.inline { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.inline input[type=number] { width: 110px; }
+.checkbox-line { display: flex; align-items: flex-start; gap: .55rem; font-weight: 400; }
+.checkbox-line input { width: auto; margin-top: .3rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-buttons { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.form-buttons > * { flex: 1; text-align: center; }
+
+@media (max-width: 760px) {
+    .form-row { grid-template-columns: 1fr; }
+    .admin-wrap { flex-direction: column; }
+    .sidebar { width: 100%; display: flex; flex-wrap: wrap; padding: 0; border-right: 0; border-bottom: 1px solid var(--bs-border-color); }
+    .sidebar a { flex: 1 1 auto; text-align: center; border-left: 0; border-bottom: 3px solid transparent; padding: .6rem; }
+    .sidebar a.active { border-bottom-color: var(--orange); }
+    .hero-slide { min-height: 460px; }
+}
+@media (prefers-reduced-motion: reduce) { .movie-card .poster { transition: none; } }
